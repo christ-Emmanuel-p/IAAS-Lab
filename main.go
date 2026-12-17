@@ -9,7 +9,8 @@ import (
 
 func main() {
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprintln(w, "Hello from IAAS Lab!")
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		fmt.Fprintln(w, "Hello, PaaS! Лабораторная работа №2. Студент: Нянь_Меледже")
 	})
 
 	port := os.Getenv("PORT")
